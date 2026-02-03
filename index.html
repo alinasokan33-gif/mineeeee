@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Arya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(#000b1d, #003067);
+        background-size: cover;
+        background-position: center;
+        animation: slowzoom 28s ease-in-out infinite alternate;
+        overflow: hidden;
+        color: #eaf3ff;
+        text-align: center;
+    }
+
+    @keyframes slowzoom {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.15); }
+    }
+
+    /* Moon */
+    .moon {
+        font-size: 45px;
+        margin-bottom: 15px;
+        animation: moonGlow 2s infinite alternate;
+    }
+
+    @keyframes moonGlow {
+        0% { text-shadow: 0 0 10px #cfe2ff; opacity: .7; }
+        100% { text-shadow: 0 0 25px #ffffff; opacity: 1; }
+    }
+
+    /* PERFECT STEADY CENTER */
+    .screen {
+        display: none;
+        height: 100vh;
+        width: 100vw;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* perfect middle */
+        align-items: center;
+
+        padding: 20px;
+        box-sizing: border-box;
+        animation: fade 1s ease forwards;
+        position: relative;
+    }
+
+    .active { display: flex; }
+
+    @keyframes fade {
+        from { opacity: 0; transform: scale(0.94); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* The message stays fixed and does NOT push layout */
+    .msg {
+        position: absolute;
+        bottom: 80px; /* fixed position */
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+        padding: 0 20px;
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+
+    .msg.show {
+        opacity: 1;
+    }
+
+    /* Stars */
+    .star {
+        position: fixed;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 15px white;
+        animation: float 6s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity:.3; }
+        50% { opacity:1; }
+        100% { transform: translateY(-900px); opacity:0; }
+    }
+
+    h1, h2, p {
+        text-shadow: 0 0 10px #9cc7ff, 0 0 20px #74a6ff;
+        margin-bottom: 15px;
+    }
+
+    button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 10px;
+        background: #7fb4ff;
+        color: #001a33;
+        font-size: 20px;
+        margin: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 0 15px #b8d8ff;
+        z-index: 2;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px #d7eaff;
+    }
+
+</style>
+
+<script>
+window.onload = function () {
+    for (let i = 0; i < 120; i++) {
+        let s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+        s.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(s);
+    }
+};
+
+function show(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* Q1 */
+function q1() {
+    let m = document.getElementById("q1msg");
+    m.innerHTML = "nee jenichathee nik vendi aahnu(06/02/2004) ....🌝🌷";
+    m.classList.add("show");
+}
+
+/* Q2 */
+function q2(op) {
+    let m = document.getElementById("q2msg");
+    if (op === 1) {
+        m.innerHTML = "ohh woww Im happy that u loved me the moment u saw me ..ummaaa🌝😚";
+    } else {
+        m.innerHTML = "Click 1. Love";
+    }
+    m.classList.add("show");
+}
+
+/* Q3 */
+function q3(ans) {
+    let m = document.getElementById("q3msg");
+    if (ans === "Anthuuu") {
+        m.innerHTML =
+        "not only in this world But in the whole universe and Whole Anthuuuuu loves you Moreeee";
+    } else {
+        m.innerHTML =
+        "Sorry... anthuuu said he loves you more... Yes I'm a bit possessive 🙂‍↔️";
+    }
+    m.classList.add("show");
+}
+
+/* Q4 */
+function q4() {
+    let m = document.getElementById("q4msg");
+    m.innerHTML = "You matter to me most ponneee 🥹..You are my only priority";
+    m.classList.add("show");
+}
+
+/* Valentine */
+function finalQ(ans) {
+    let m = document.getElementById("valmsg");
+
+    if (ans === "No") {
+        m.innerHTML =
+        "pattathilllaaaaa pattathillaaa Anthu and Arya is already made for each other";
+    } else {
+        m.innerHTML =
+        "The best decision of your life, a chance for me to Love you and I'm Being Loved by this Princess🥹🥹🥹🌷.I love you.";
+        setTimeout(() => show("last"), 10000);
+    }
+
+    m.classList.add("show");
+}
+</script>
+
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+    <div class="moon">🌙</div>
+    <h1>Hi Kunjeeee ❤️</h1>
+    <button onclick="show('s2')">Start</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+    <div class="moon">🌙</div>
+    <h2>1. When was us officially in a relationship?</h2>
+    <button onclick="q1()">27/09/25</button>
+    <button onclick="q1()">27/08/25</button>
+    <button onclick="q1()">06/02/2004</button>
+    <div id="q1msg" class="msg"></div>
+    <button onclick="show('s3')">Next ➜</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+    <div class="moon">🌙</div>
+    <h2>2. What did you felt the moment u saw me?</h2>
+    <button onclick="q2(1)">1. Love</button>
+    <button onclick="q2(2)">2. puchamm</button>
+    <button onclick="q2(3)">3. ethaa ee shalyam</button>
+    <div id="q2msg" class="msg"></div>
+    <button onclick="show('s4')">Next ➜</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="s4" class="screen">
+    <div class="moon">🌙</div>
+    <h2>3. Who in the world Loves you more?</h2>
+    <button onclick="q3('Parents')">Parents</button>
+    <button onclick="q3('Friends')">Friends</button>
+    <button onclick="q3('Anthuuu')">Anthuuu</button>
+    <div id="q3msg" class="msg"></div>
+    <button onclick="show('s5')">Next ➜</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div id="s5" class="screen">
+    <div class="moon">🌙</div>
+    <h2>4. What makes me the most happiest person?</h2>
+    <button onclick="q4()">You</button>
+    <div id="q4msg" class="msg"></div>
+    <button onclick="show('s6')">Next ➜</button>
+</div>
+
+<!-- SCREEN 6 -->
+<div id="s6" class="screen">
+    <div class="moon">🌙</div>
+    <h2>This is an important question in our life, Think and Respond</h2>
+    <button onclick="show('s7')">Next ➜</button>
+</div>
+
+<!-- SCREEN 7 -->
+<div id="s7" class="screen">
+    <div class="moon">🌙</div>
+    <h2>Valland angg aaloikkallee... Answer simple alleee</h2>
+    <button onclick="show('s8')">Next ➜</button>
+</div>
+
+<!-- SCREEN 8 -->
+<div id="s8" class="screen">
+    <div class="moon">🌙</div>
+    <h2>Will you be my Valentine Ponnee? ❤️</h2>
+    <button onclick="finalQ('Yes')">Yes</button>
+    <button onclick="finalQ('No')">No</button>
+    <div id="valmsg" class="msg"></div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="last" class="screen">
+    <div class="moon">🌙</div>
+    <h2 style="line-height:1.6; font-size:22px;">
+        I ,Alin Asokan whom you have met on a day when it was full crowded,
+        Who was shattered into pieces by heart then,
+        Still Who chose to Love you the moment when I went deep into your smile.<br><br>
+
+        I'm confessing myself of loving you till eternity…<br><br>
+
+        <b>I love You💋💞</b>
+    </h2>
+</div>
+
+</body>
+</html>
